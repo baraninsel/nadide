@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NADİDE · az bilinen cevaplar yarışması</title>
+  <meta name="description" content="Herkesin aklına gelen cevap az puan, kimsenin aklına gelmeyen doğru cevap uydu yayını! Türkçe nadir cevap yarışması.">
+  <meta name="theme-color" content="#170d1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📺%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <!-- Stüdyo dekoru -->
+  <div class="studyo" aria-hidden="true">
+    <div class="spot spot-1"></div>
+    <div class="spot spot-2"></div>
+    <div class="spot spot-3"></div>
+  </div>
+  <div class="seyirci" id="seyirci" aria-hidden="true"></div>
+
+  <header class="ust-bar">
+    <button class="ikon-dugme" id="ust-ana" aria-label="Ana menü" title="Ana menü">☰</button>
+    <span class="ust-logo">NADİDE</span>
+    <button class="ikon-dugme" id="ses-dugme" aria-label="Sesi kapat" title="Ses">🔊</button>
+  </header>
+
+  <main id="sahne">
+    <!-- ANA MENÜ -->
+    <section id="ekran-ana" class="ekran">
+      <div class="logo-tv ampul-cerceve">
+        <div class="logo-ic crt">
+          <h1 class="logo" data-metin="NADİDE">NADİDE</h1>
+          <p class="slogan">az bilinen cevaplar yarışması</p>
+        </div>
+      </div>
+      <p class="giris-metni">Herkesin aklına gelen cevap az puan getirir. Kimsenin aklına gelmeyen ama <b>doğru</b> cevap seni <b>uydu yayınına</b> taşır.</p>
+      <div class="menu">
+        <button id="git-gunluk" class="dugme buyuk kirmizi">📺 BUGÜNÜN YAYINI <small id="gunluk-no"></small></button>
+        <button id="git-sinirsiz" class="dugme buyuk">∞ SINIRSIZ YAYIN</button>
+        <div class="ikili">
+          <button id="git-arsiv" class="dugme">⟲ ARŞİV</button>
+          <button id="git-parti" class="dugme">🎤 PARTİ</button>
+        </div>
+        <div class="ikili">
+          <button id="ac-nasil" class="dugme ince">NASIL OYNANIR?</button>
+          <button id="ac-istatistik" class="dugme ince">İSTATİSTİK</button>
+        </div>
+      </div>
+      <p class="seri" id="ana-seri"></p>
+      <p class="banka-bilgi" id="banka-bilgi"></p>
+    </section>
+
+    <!-- OYUN -->
+    <section id="ekran-oyun" class="ekran" hidden>
+      <div class="tabela-satiri">
+        <div class="tabela">
+          <span class="tabela-etiket">PUAN</span>
+          <div id="skor" class="flap"></div>
+        </div>
+        <div class="lambalar" id="lambalar" aria-label="Soru ilerlemesi"></div>
+        <div class="tabela">
+          <span class="tabela-etiket" id="yayin-etiket">YAYIN</span>
+          <div id="yayin-no" class="flap-metin">#1</div>
+        </div>
+      </div>
+
+      <div class="tv-sira">
+        <div class="tv ampul-cerceve" id="oyun-tv">
+          <div class="tv-ic crt">
+            <div id="soru-kart" class="soru-kart">
+              <div class="soru-ust"><span id="soru-sira">SORU 1 / 7</span><span id="soru-kategori" class="kategori"></span></div>
+              <h2 id="soru-metin" class="soru-metin"></h2>
+              <p class="soru-alt">▲ nadir cevap = yüksek reyting ▲</p>
+            </div>
+            <div id="acilis" class="acilis" hidden>
+              <div class="seviye-lambalari" id="seviye-lambalari"></div>
+              <div id="acilis-seviye" class="damga"></div>
+              <div id="acilis-cevap" class="acilis-cevap"></div>
+              <div id="acilis-duzeltme" class="acilis-duzeltme"></div>
+              <div id="acilis-puan" class="acilis-puan"></div>
+              <p id="acilis-not" class="acilis-not"></p>
+              <div id="acilis-diger" class="acilis-diger"></div>
+            </div>
+            <div id="geri-sayim" class="geri-sayim" hidden></div>
+            <div class="canli-isareti"><i></i> CANLI</div>
+          </div>
+        </div>
+        <div class="reytingmetre" id="reytingmetre" aria-hidden="true">
+          <div class="rm-dolu" id="rm-dolu"></div>
+          <div class="rm-cizgiler" id="rm-cizgiler"></div>
+        </div>
+      </div>
+      <p class="yayin-alani">📡 Yayın alanı: <b id="yayin-alani">Komşular izliyor</b></p>
+
+      <form id="cevap-form" class="cevap-satiri" autocomplete="off">
+        <div class="sayac" id="sayac" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle class="sayac-iz" cx="22" cy="22" r="19"/><circle class="sayac-dolu" id="sayac-dolu" cx="22" cy="22" r="19"/></svg>
+          <span id="sayac-sayi">25</span>
+        </div>
+        <input id="cevap" type="text" placeholder="tek bir cevap yaz…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" aria-label="Cevabın" enterkeyhint="send">
+        <button type="submit" class="dugme kirmizi" id="cevap-dugme">SÖYLE</button>
+      </form>
+      <p id="mesaj" class="mesaj" aria-live="polite"></p>
+      <div class="sonraki-satiri" id="sonraki-satiri" hidden>
+        <button id="sonraki" class="dugme buyuk kirmizi">SONRAKİ SORU ▶</button>
+      </div>
+    </section>
+
+    <!-- SONUÇ -->
+    <section id="ekran-sonuc" class="ekran" hidden>
+      <div class="tv ampul-cerceve">
+        <div class="tv-ic crt sonuc-ic">
+          <p class="kucuk-baslik" id="sonuc-alt"></p>
+          <h2 class="baslik">YAYIN BİTTİ</h2>
+          <div class="sonuc-skor"><span id="sonuc-skor" class="flap buyuk-flap"></span><span class="sonuc-maks">/ 700</span></div>
+          <p class="sonuc-reyting">📡 <b id="sonuc-reyting"></b></p>
+          <div class="sonuc-emoji" id="sonuc-emoji"></div>
+        </div>
+      </div>
+      <div class="sonuc-dugmeler">
+        <button id="paylas" class="dugme kirmizi">PAYLAŞ 📋</button>
+        <button id="tekrar" class="dugme">YENİ YAYIN ▶</button>
+        <button class="dugme ince" data-git="ana">ANA MENÜ</button>
+      </div>
+      <p id="paylas-mesaj" class="mesaj" aria-live="polite"></p>
+      <p id="yarin-sayac" class="yarin-sayac"></p>
+      <ol id="sonuc-liste" class="sonuc-liste"></ol>
+    </section>
+
+    <!-- ARŞİV -->
+    <section id="ekran-arsiv" class="ekran" hidden>
+      <h2 class="baslik">ARŞİV</h2>
+      <p class="aciklama">Kaçırdığın yayınları tekrar izle. Arşiv oyunları seriyi etkilemez.</p>
+      <div id="arsiv-liste" class="arsiv-izgara"></div>
+      <button class="dugme ince" data-git="ana">← ANA MENÜ</button>
+    </section>
+
+    <!-- PARTİ -->
+    <section id="ekran-parti" class="ekran" hidden>
+      <div id="parti-kurulum">
+        <h2 class="baslik">🎤 PARTİ MODU</h2>
+        <p class="aciklama">Tek telefon, tek mikrofon. Geçerli ve daha önce söylenmemiş bir cevap ver, telefonu yanındakine uzat. Yayın her an kesilebilir: o anda mikrofon kimdeyse bir televizyonunu kaybeder! Son kalan kazanır.</p>
+        <ol id="oyuncu-liste" class="oyuncu-liste"></ol>
+        <form id="oyuncu-ekle-form" class="satir-form" autocomplete="off">
+          <input id="oyuncu-ad" placeholder="oyuncu adı" maxlength="14" aria-label="Oyuncu adı">
+          <button class="dugme" type="submit">EKLE</button>
+        </form>
+        <label class="can-secim">Herkesin televizyonu:
+          <select id="parti-can">
+            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option>
+          </select>
+        </label>
+        <p id="parti-kurulum-mesaj" class="mesaj"></p>
+        <button id="parti-basla" class="dugme buyuk kirmizi">YAYINI BAŞLAT</button>
+        <button class="dugme ince" data-git="ana">← ANA MENÜ</button>
+      </div>
+
+      <div id="parti-oyun" hidden>
+        <div class="parti-oyuncular" id="parti-oyuncular"></div>
+        <div class="tv ampul-cerceve" id="parti-tv">
+          <div class="tv-ic crt">
+            <div class="soru-ust"><span>PARTİ</span><span id="parti-kategori" class="kategori"></span></div>
+            <h2 id="parti-soru" class="soru-metin"></h2>
+            <div class="mikrofon">🎤 Mikrofon: <b id="parti-sira"></b></div>
+            <div id="parti-patlama" class="parti-patlama" hidden>YAYIN<br>KESİLDİ!</div>
+            <div class="canli-isareti"><i></i> CANLI</div>
+          </div>
+        </div>
+        <form id="parti-form" class="cevap-satiri" autocomplete="off">
+          <input id="parti-cevap" type="text" placeholder="cevabını söyle…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" aria-label="Cevap" enterkeyhint="send">
+          <button type="submit" class="dugme kirmizi">SÖYLE</button>
+        </form>
+        <p id="parti-mesaj" class="mesaj" aria-live="polite"></p>
+        <div class="sonraki-satiri" id="parti-devam-satiri" hidden>
+          <button id="parti-devam" class="dugme buyuk kirmizi">SIRADAKİ SORU ▶</button>
+        </div>
+        <div id="parti-kullanilan" class="cipler"></div>
+      </div>
+
+      <div id="parti-bitis" hidden>
+        <div class="tv ampul-cerceve">
+          <div class="tv-ic crt sonuc-ic">
+            <p class="kucuk-baslik">GECENİN YILDIZI</p>
+            <h2 class="baslik kazanan" id="parti-kazanan"></h2>
+            <p class="aciklama" id="parti-ozet"></p>
+          </div>
+        </div>
+        <div class="sonuc-dugmeler">
+          <button id="parti-yeniden" class="dugme kirmizi">TEKRAR OYNA</button>
+          <button class="dugme ince" data-git="ana">ANA MENÜ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Nasıl oynanır -->
+  <dialog id="nasil" class="pencere">
+    <h2 class="baslik">NASIL OYNANIR?</h2>
+    <ul class="kurallar">
+      <li>Her yayında <b>7 soru</b> var. Her soru için <b>25 saniyen</b> var ve <b>tek bir cevap</b> verebilirsin.</li>
+      <li>Cevabın doğru ama <b>ne kadar az bilinen</b> bir cevapsa o kadar çok puan alırsın.</li>
+      <li>Jüri tanımadığı cevaba "tekrar dene" der. Süre bitene kadar deneyebilirsin.</li>
+      <li>Yazım hatalarını ve Türkçe karakterleri dert etme: <i>kofte</i> → <b>Köfte</b>, <i>pilaf</i> → <b>Pilav</b>.</li>
+    </ul>
+    <table class="seviye-tablo" id="seviye-tablo"></table>
+    <ul class="kurallar">
+      <li><b>Bugünün Yayını:</b> Herkes aynı 7 soruyu alır, günde bir kez oynanır.</li>
+      <li><b>Sınırsız:</b> İstediğin kadar yeni yayın.</li>
+      <li><b>Arşiv:</b> Geçmiş günlerin yayınları.</li>
+      <li><b>Parti:</b> Arkadaşlarınla tek telefonda sıcak mikrofon.</li>
+    </ul>
+    <form method="dialog"><button class="dugme kirmizi">ANLADIM</button></form>
+  </dialog>
+
+  <dialog id="istatistik" class="pencere">
+    <h2 class="baslik">İSTATİSTİK</h2>
+    <div class="istat-izgara" id="istat-izgara"></div>
+    <h3 class="kucuk-baslik">CEVAP DAĞILIMI</h3>
+    <div class="dagilim" id="dagilim"></div>
+    <form method="dialog"><button class="dugme kirmizi">KAPAT</button></form>
+  </dialog>
+
+  <div class="crt-katman" aria-hidden="true"></div>
+  <canvas id="parazit" class="parazit" aria-hidden="true"></canvas>
+  <canvas id="konfeti" class="konfeti" aria-hidden="true"></canvas>
+
+  <!-- Soru bankası -->
+  <script>window.SORULAR = window.SORULAR || [];</script>
+  <script src="data/sorular/yemek.js"></script>
+  <script src="data/sorular/cografya.js"></script>
+  <script src="data/sorular/tarih.js"></script>
+  <script src="data/sorular/spor.js"></script>
+  <script src="data/sorular/muzik.js"></script>
+  <script src="data/sorular/dizi-sinema.js"></script>
+  <script src="data/sorular/doga.js"></script>
+  <script src="data/sorular/bilim.js"></script>
+  <script src="data/sorular/gundelik.js"></script>
+  <script src="data/sorular/dil.js"></script>
+  <script src="data/sorular/edebiyat.js"></script>
+  <script src="data/sorular/karisik.js"></script>
+  <script src="data/ornek.js"></script>
+
+  <!-- Oyun -->
+  <script src="js/depo.js"></script>
+  <script src="js/eslestir.js"></script>
+  <script src="js/gunluk.js"></script>
+  <script src="js/ses.js"></script>
+  <script src="js/efekt.js"></script>
+  <script src="js/oyun.js"></script>
+  <script src="js/parti.js"></script>
+  <script src="js/ana.js"></script>
+</body>
+</html>
