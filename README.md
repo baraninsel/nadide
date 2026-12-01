@@ -3,6 +3,8 @@
 80'ler TV stüdyosu temalı, Türkçe bir "nadir cevap" oyunu. Her yayında 7 soru var ve her soruya 25 saniyede tek bir cevap verilir. Herkesin aklına gelen cevap az puan getirir; doğru ama az bilinen cevap **ALTIN CEVAP** olur.
 
 ## Oynamak
+**▶ Hemen oyna: https://baraninsel.github.io/nadide/**
+
 - `index.html` dosyasına çift tıkla. Kurulum gerekmez, tarayıcıda çalışır.
 - Ya da yerel sunucuyla aç: `python -m http.server 8765`, ardından http://localhost:8765 adresine git.
 
